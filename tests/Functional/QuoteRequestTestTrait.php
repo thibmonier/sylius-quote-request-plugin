@@ -203,8 +203,21 @@ trait QuoteRequestTestTrait
         if (QuoteRequestStatuses::ACCEPTED === $status) {
             $this->quoteManager()->accept($quote, $customer, false);
         }
+        $this->forgetSentEmails();
 
         return $quote;
+    }
+
+    /**
+     * Symfony 8.2 keeps the e-mails of the previous requests of a test (MailerAssertionsTrait),
+     * where 7.4 dropped those sent before the next request. The e-mails sent while arranging a
+     * quote are not under test: forget them so that the assertions count the action's e-mails.
+     */
+    private function forgetSentEmails(): void
+    {
+        $listener = self::getContainer()->get('mailer.message_logger_listener');
+        self::assertInstanceOf(\Symfony\Component\Mailer\EventListener\MessageLoggerListener::class, $listener);
+        $listener->reset();
     }
 
     private function reloadQuote(QuoteRequestInterface $quote): QuoteRequestInterface
