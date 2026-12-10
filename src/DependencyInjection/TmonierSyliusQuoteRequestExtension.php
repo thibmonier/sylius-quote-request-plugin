@@ -39,7 +39,7 @@ final class TmonierSyliusQuoteRequestExtension extends AbstractResourceExtension
         // Only the resources are needed here; other values may still be env placeholders
         // (e.g. allow_guests: '%env(bool:...)%') that the config tree cannot validate yet.
         $configs = array_map(
-            static fn (array $config): array => isset($config['resources']) ? ['resources' => $config['resources']] : [],
+            static fn (mixed $config): array => array_filter(array_intersect_key((array) $config, ['resources' => true]), static fn (mixed $value): bool => null !== $value),
             $container->getExtensionConfig($this->getAlias()),
         );
         /** @var array{resources: array<string, array{classes: array{model: string}}>} $config */
@@ -63,7 +63,7 @@ final class TmonierSyliusQuoteRequestExtension extends AbstractResourceExtension
 
         /** @var array{rate_limit: array{enabled: bool, per_ip: int, per_email: int, messages_per_ip: int, messages_per_quote: int, interval: string, cache_pool: string}} $limits */
         $limits = $this->processConfiguration(new Configuration(), array_map(
-            static fn (array $config): array => isset($config['rate_limit']) ? ['rate_limit' => $config['rate_limit']] : [],
+            static fn (mixed $config): array => array_filter(array_intersect_key((array) $config, ['rate_limit' => true]), static fn (mixed $value): bool => null !== $value),
             $container->getExtensionConfig($this->getAlias()),
         ));
         if ($limits['rate_limit']['enabled'] && interface_exists(RateLimiterFactoryInterface::class)) {
