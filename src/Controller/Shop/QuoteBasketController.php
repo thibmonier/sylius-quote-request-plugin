@@ -92,7 +92,7 @@ final class QuoteBasketController extends AbstractController
             }
         }
 
-        if (null === $cart || [] === $quantities) {
+        if (!$cart instanceof \Sylius\Component\Core\Model\OrderInterface || [] === $quantities) {
             $this->addFlash('error', 'tmonier_quote_request.flash.empty_cart');
 
             return $this->redirectToRoute('sylius_shop_cart_summary');
