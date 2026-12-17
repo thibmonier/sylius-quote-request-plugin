@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-17
+
+### Changed
+- `QuoteRequestController` is split into focused controllers, shop and admin. The routes (names, paths, methods) are
+  unchanged, but the old classes and service ids are removed: an app that overrides a route or decorates them must use
+  the new ones.
+  - Shop: `Controller\Shop\QuoteRequestController` (`tmonier_quote_request.controller.shop`) is replaced by
+    `QuoteRequestCreateController` (`.controller.shop.create`), `QuoteBasketController` (`.controller.shop.basket`),
+    `QuoteRequestShowController` (`.controller.shop.show`) and `QuoteConversationController`
+    (`.controller.shop.conversation`).
+  - Admin: `Controller\Admin\QuoteRequestController` (`tmonier_quote_request.controller.admin`) is replaced by
+    `QuoteProposalController` (`.controller.admin.proposal`, `showAction`) and `QuoteAdminActionController`
+    (`.controller.admin.action`, transition, message, convert, convert-now and PDF actions).
+- Internal modernisation with Rector, no behaviour change.
+
 ## [1.1.0] - 2026-10-21
 
 ### Changed
